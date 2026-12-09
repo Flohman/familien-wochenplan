@@ -1,17 +1,311 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ef"><title>Unser Familien-Wochenplan</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#24352c;background:#f6f5ef}*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:24px 16px 80px}header{padding:26px 0 12px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#64816c;font-weight:750}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.045em;line-height:1.05;margin:10px 0}h2{font-size:25px;letter-spacing:-.03em}p{line-height:1.55}.muted{color:#64756a}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}button{font:inherit;cursor:pointer;border:1px solid #c9d6cb;border-radius:12px;background:white;color:#28523a;padding:10px 14px;font-weight:650}button.primary{background:#285c42;color:white;border-color:#285c42}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:15px}.card,.panel{background:#fff;border:1px solid #e2e8df;border-radius:19px;padding:21px;box-shadow:0 4px 20px #203d2510}.card.off{opacity:.65}.card-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.day{font-size:12px;color:#64816c;font-weight:750;text-transform:uppercase;letter-spacing:.1em}.card h3{margin:7px 0 8px;font-size:21px;letter-spacing:-.02em}.pill{background:#eef5ed;border-radius:999px;padding:5px 9px;font-size:12px;color:#41684b;white-space:nowrap}label.pick{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;white-space:nowrap}input[type=checkbox]{accent-color:#2f7650;width:19px;height:19px;cursor:pointer}.ingredients{font-size:14px;color:#526359;margin:15px 0 0}.card ol{padding-left:21px;line-height:1.55;font-size:14px}.card li{margin:5px 0}.panel{margin-top:24px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.category h3{font-size:16px;border-bottom:1px solid #e2e8df;padding-bottom:10px}.item{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid #f1f3ee;cursor:pointer}.item span{flex:1}.item.done span{text-decoration:line-through;color:#93a099}.empty{padding:20px;background:#f6f8f3;border-radius:12px;color:#607268}.foot{font-size:12px;color:#758276;margin-top:20px}@media print{.toolbar,.pick,button{display:none!important}.card.off{display:none}.panel,.card{box-shadow:none;break-inside:avoid}body{background:white}}
-</style></head><body><main><header><div class="eyebrow">Familienküche · 23.–27. November 2026</div><h1>Diese Woche wird lecker.</h1><p class="muted">5 unkomplizierte Abendessen für 2 Erwachsene und 2 Kinder. Wählt eure Favoriten – die Einkaufsliste passt sich automatisch an.</p></header><div class="toolbar"><button class="primary" id="all">Alle auswählen</button><button id="none">Alle abwählen</button><button id="print">Drucken / PDF</button></div><section class="grid" id="recipes" aria-label="Rezepte"></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">Euer Einkauf</div><h2>Einkaufsliste</h2><p class="muted" id="summary"></p></div><button id="reset">Häkchen zurücksetzen</button></div><div class="categories" id="shopping" aria-live="polite"></div></section><p class="foot">Die Auswahl und abgehakte Artikel werden auf diesem Gerät in diesem Browser gespeichert. Für die nächste Woche können die Rezeptdaten in dieser Datei ausgetauscht werden.</p></main><script>
+</style></head><body><main><header><div class="eyebrow">Familienküche · 14.–18. Dezember 2026</div><h1>Diese Woche wird lecker.</h1><p class="muted">5 unkomplizierte Abendessen für 2 Erwachsene und 2 Kinder. Wählt eure Favoriten – die Einkaufsliste passt sich automatisch an.</p></header><div class="toolbar"><button class="primary" id="all">Alle auswählen</button><button id="none">Alle abwählen</button><button id="print">Drucken / PDF</button></div><section class="grid" id="recipes" aria-label="Rezepte"></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">Euer Einkauf</div><h2>Einkaufsliste</h2><p class="muted" id="summary"></p></div><button id="reset">Häkchen zurücksetzen</button></div><div class="categories" id="shopping" aria-live="polite"></div></section><p class="foot">Die Auswahl und abgehakte Artikel werden auf diesem Gerät in diesem Browser gespeichert. Die Auswahl gilt jeweils für diese Woche.</p></main><script>
 'use strict';
-const week='2026-W48';
+const week='2026-W51';
 const categories=['Obst & Gemüse','Fleisch/Fisch/Tiefkühl','Kühlregal','Vorrat & Sonstiges'];
 // Quantities are numeric, units consistent per ingredient; all recipes serve four.
 const recipes=[
-{id:'pasta',day:'Montag',title:'Cremige Tomaten-Gemüse-Pasta',minutes:25,ingredients:[['Pasta',400,'g',3],['Passierte Tomaten',500,'g',3],['Karotten',200,'g',0],['Zucchini',200,'g',0],['Zwiebeln',1,'Stk',0],['Frischkäse natur',120,'g',2],['Olivenöl',1,'EL',3],['Italienische Kräuter',1,'TL',3]],steps:['Pasta nach Packungsangabe kochen.','Zwiebel, Karotten und Zucchini klein schneiden und in Olivenöl 7 Minuten anschwitzen.','Passierte Tomaten und Kräuter dazugeben, 8 Minuten köcheln und alles fein pürieren.','Frischkäse einrühren, mit der Pasta vermengen und abschmecken.']},
-{id:'wrap',day:'Dienstag',title:'Hähnchen-Wraps mit mildem Dip',minutes:30,ingredients:[['Tortilla-Wraps',8,'Stk',3],['Hähnchenbrust',500,'g',1],['Gurke',1,'Stk',0],['Karotten',150,'g',0],['Naturjoghurt',250,'g',2],['Zitrone',1,'Stk',0],['Paprikapulver mild',1,'TL',3],['Olivenöl',1,'EL',3]],steps:['Hähnchen in Streifen schneiden, mit Paprika würzen und in Öl 8–10 Minuten vollständig durchbraten.','Karotten fein raspeln, Gurke in Stifte schneiden.','Joghurt mit etwas Zitronensaft verrühren; Karotten nach Wunsch untermischen.','Wraps kurz erwärmen und alle Zutaten zum Selbstfüllen auf den Tisch stellen.']},
-{id:'fish',day:'Mittwoch',title:'Fischstäbchen mit Kartoffelstampf',minutes:30,ingredients:[['Fischstäbchen',16,'Stk',1],['Kartoffeln',900,'g',0],['Erbsen TK',300,'g',1],['Milch',150,'ml',2],['Butter',30,'g',2]],steps:['Kartoffeln schälen, würfeln und in Salzwasser etwa 18 Minuten weich kochen.','Fischstäbchen nach Packungsanleitung im Ofen oder in der Pfanne zubereiten.','Erbsen in wenig Wasser etwa 5 Minuten garen.','Kartoffeln mit Milch und Butter stampfen, abschmecken und alles servieren.']},
-{id:'gnocchi',day:'Donnerstag',title:'Gnocchi in milder Spinat-Sahne-Soße',minutes:20,ingredients:[['Gnocchi (Kühlregal)',800,'g',2],['Blattspinat TK',300,'g',1],['Kochsahne',200,'ml',2],['Frischkäse natur',100,'g',2],['Knoblauch',1,'Zehe',0],['Olivenöl',1,'EL',3],['Parmesan',50,'g',2]],steps:['Gnocchi nach Packungsangabe in einer großen Pfanne anbraten oder garen.','Knoblauch fein hacken und in Öl kurz anschwitzen.','Spinat zugeben und vollständig erhitzen, dann Sahne und Frischkäse einrühren.','Soße bei Bedarf pürieren, Gnocchi untermischen und mit Parmesan servieren.']},
-{id:'rice',day:'Freitag',title:'Puten-Reis-Pfanne mit versteckter Paprika',minutes:35,ingredients:[['Putenbrust',500,'g',1],['Reis',300,'g',3],['Rote Paprika',2,'Stk',0],['Zwiebeln',1,'Stk',0],['Passierte Tomaten',250,'g',3],['Frischkäse natur',80,'g',2],['Olivenöl',1,'EL',3],['Paprikapulver mild',1,'TL',3]],steps:['Reis nach Packungsangabe garen.','Paprika und Zwiebel würfeln, in etwas Öl 8 Minuten weich dünsten.','Passierte Tomaten zugeben, 5 Minuten köcheln, fein pürieren und Frischkäse einrühren.','Putenbrust würfeln und in restlichem Öl vollständig durchbraten; mit Paprikapulver würzen.','Pute, Soße und Reis mischen und kurz erhitzen.']}
+  {
+    "id": "curry",
+    "day": "Montag",
+    "title": "Mildes Kichererbsen-Kürbis-Curry mit Reis",
+    "minutes": 30,
+    "ingredients": [
+      [
+        "Hokkaido",
+        500,
+        "g",
+        0
+      ],
+      [
+        "Zwiebeln",
+        1,
+        "Stk",
+        0
+      ],
+      [
+        "Kichererbsen (Abtropfgewicht)",
+        240,
+        "g",
+        3
+      ],
+      [
+        "Kokosmilch",
+        400,
+        "ml",
+        3
+      ],
+      [
+        "Reis",
+        250,
+        "g",
+        3
+      ],
+      [
+        "Rapsöl",
+        1,
+        "EL",
+        3
+      ],
+      [
+        "Currypulver mild",
+        2,
+        "TL",
+        3
+      ]
+    ],
+    "steps": [
+      "Reis nach Packung kochen. Kürbis entkernen und klein würfeln, Zwiebel hacken.",
+      "Zwiebel und Kürbis in Öl anbraten, Curry und Kokosmilch sowie 100 ml Wasser zugeben und 15 Minuten köcheln.",
+      "Soße fein pürieren, Kichererbsen abspülen und darin 5 Minuten erhitzen. Mit Reis servieren."
+    ]
+  },
+  {
+    "id": "schnitzel",
+    "day": "Dienstag",
+    "title": "Hähnchen-Minischnitzel mit Erbsen-Kartoffel-Stampf",
+    "minutes": 35,
+    "ingredients": [
+      [
+        "Hähnchenbrust",
+        450,
+        "g",
+        1
+      ],
+      [
+        "Kartoffeln",
+        800,
+        "g",
+        0
+      ],
+      [
+        "Erbsen TK",
+        250,
+        "g",
+        1
+      ],
+      [
+        "Milch",
+        120,
+        "ml",
+        2
+      ],
+      [
+        "Butter",
+        20,
+        "g",
+        2
+      ],
+      [
+        "Eier",
+        1,
+        "Stk",
+        2
+      ],
+      [
+        "Mehl",
+        40,
+        "g",
+        3
+      ],
+      [
+        "Semmelbrösel",
+        70,
+        "g",
+        3
+      ],
+      [
+        "Rapsöl",
+        2,
+        "EL",
+        3
+      ]
+    ],
+    "steps": [
+      "Kartoffeln schälen, würfeln und 18 Minuten kochen; Erbsen die letzten 5 Minuten mitgaren.",
+      "Hähnchen in dünne Stücke schneiden, in Mehl, verquirltem Ei und Bröseln wenden. In Öl beidseitig vollständig durchbraten.",
+      "Kartoffeln und Erbsen abgießen, mit Milch und Butter stampfen und servieren."
+    ]
+  },
+  {
+    "id": "tortellini",
+    "day": "Mittwoch",
+    "title": "Tortellini mit cremiger Möhren-Tomatensoße",
+    "minutes": 25,
+    "ingredients": [
+      [
+        "Tortellini mit Käse (Kühlregal)",
+        800,
+        "g",
+        2
+      ],
+      [
+        "Karotten",
+        300,
+        "g",
+        0
+      ],
+      [
+        "Zwiebeln",
+        1,
+        "Stk",
+        0
+      ],
+      [
+        "Passierte Tomaten",
+        400,
+        "g",
+        3
+      ],
+      [
+        "Frischkäse natur",
+        100,
+        "g",
+        2
+      ],
+      [
+        "Rapsöl",
+        1,
+        "EL",
+        3
+      ],
+      [
+        "Italienische Kräuter",
+        1,
+        "TL",
+        3
+      ]
+    ],
+    "steps": [
+      "Karotten fein raspeln und Zwiebel hacken, in Öl 5 Minuten dünsten.",
+      "Tomaten und Kräuter dazugeben, 10 Minuten köcheln und fein pürieren. Frischkäse einrühren.",
+      "Tortellini nach Packung garen und mit der Soße vermengen."
+    ]
+  },
+  {
+    "id": "fish",
+    "day": "Donnerstag",
+    "title": "Fisch-Tacos mit Mais und Gurkenjoghurt",
+    "minutes": 25,
+    "ingredients": [
+      [
+        "Seelachsfilet",
+        450,
+        "g",
+        1
+      ],
+      [
+        "Tortilla-Wraps",
+        8,
+        "Stk",
+        3
+      ],
+      [
+        "Gurke",
+        1,
+        "Stk",
+        0
+      ],
+      [
+        "Mais (Abtropfgewicht)",
+        150,
+        "g",
+        3
+      ],
+      [
+        "Naturjoghurt",
+        250,
+        "g",
+        2
+      ],
+      [
+        "Zitrone",
+        1,
+        "Stk",
+        0
+      ],
+      [
+        "Rapsöl",
+        1,
+        "EL",
+        3
+      ],
+      [
+        "Paprikapulver mild",
+        1,
+        "TL",
+        3
+      ]
+    ],
+    "steps": [
+      "Fisch trocken tupfen, auf Gräten prüfen, würfeln und mit Paprika in Öl vollständig durchgaren.",
+      "Gurke klein schneiden, einen Teil mit Joghurt und Zitronensaft mischen. Mais abtropfen lassen.",
+      "Wraps erwärmen und mit Fisch, Mais, übriger Gurke und Dip füllen."
+    ]
+  },
+  {
+    "id": "egg",
+    "day": "Freitag",
+    "title": "Kartoffel-Zucchini-Rösti mit Kräuterquark",
+    "minutes": 30,
+    "ingredients": [
+      [
+        "Kartoffeln",
+        600,
+        "g",
+        0
+      ],
+      [
+        "Zucchini",
+        300,
+        "g",
+        0
+      ],
+      [
+        "Eier",
+        2,
+        "Stk",
+        2
+      ],
+      [
+        "Mehl",
+        50,
+        "g",
+        3
+      ],
+      [
+        "Rapsöl",
+        3,
+        "EL",
+        3
+      ],
+      [
+        "Quark",
+        250,
+        "g",
+        2
+      ],
+      [
+        "Naturjoghurt",
+        100,
+        "g",
+        2
+      ],
+      [
+        "Schnittlauch",
+        1,
+        "Bund",
+        0
+      ]
+    ],
+    "steps": [
+      "Kartoffeln und Zucchini raspeln, gut ausdrücken und mit Eiern und Mehl mischen.",
+      "Kleine flache Rösti in zwei Pfannen oder portionsweise in Öl je Seite 4–5 Minuten goldbraun und durchgegart braten.",
+      "Quark, Joghurt und gehackten Schnittlauch verrühren und dazu reichen."
+    ]
+  }
 ];
 const storageKey='familienplan-'+week;
 let state={selected:recipes.map(r=>r.id),checked:[]};try{const s=JSON.parse(localStorage.getItem(storageKey));if(s&&Array.isArray(s.selected)&&Array.isArray(s.checked))state=s;}catch(e){}
