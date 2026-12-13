@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ef"><title>Unser Familien-Wochenplan</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#24352c;background:#f6f5ef}*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:24px 16px 80px}header{padding:26px 0 12px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#64816c;font-weight:750}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.045em;line-height:1.05;margin:10px 0}h2{font-size:25px;letter-spacing:-.03em}p{line-height:1.55}.muted{color:#64756a}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}button{font:inherit;cursor:pointer;border:1px solid #c9d6cb;border-radius:12px;background:white;color:#28523a;padding:10px 14px;font-weight:650}button.primary{background:#285c42;color:white;border-color:#285c42}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:15px}.card,.panel{background:#fff;border:1px solid #e2e8df;border-radius:19px;padding:21px;box-shadow:0 4px 20px #203d2510}.card.off{opacity:.65}.card-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.day{font-size:12px;color:#64816c;font-weight:750;text-transform:uppercase;letter-spacing:.1em}.card h3{margin:7px 0 8px;font-size:21px;letter-spacing:-.02em}.pill{background:#eef5ed;border-radius:999px;padding:5px 9px;font-size:12px;color:#41684b;white-space:nowrap}label.pick{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;white-space:nowrap}input[type=checkbox]{accent-color:#2f7650;width:19px;height:19px;cursor:pointer}.ingredients{font-size:14px;color:#526359;margin:15px 0 0}.card ol{padding-left:21px;line-height:1.55;font-size:14px}.card li{margin:5px 0}.panel{margin-top:24px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.category h3{font-size:16px;border-bottom:1px solid #e2e8df;padding-bottom:10px}.item{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid #f1f3ee;cursor:pointer}.item span{flex:1}.item.done span{text-decoration:line-through;color:#93a099}.empty{padding:20px;background:#f6f8f3;border-radius:12px;color:#607268}.foot{font-size:12px;color:#758276;margin-top:20px}@media print{.toolbar,.pick,button{display:none!important}.card.off{display:none}.panel,.card{box-shadow:none;break-inside:avoid}body{background:white}}
-</style></head><body><main><header><div class="eyebrow">Familienküche · 14.–18. Dezember 2026</div><h1>Diese Woche wird lecker.</h1><p class="muted">5 unkomplizierte Abendessen für 2 Erwachsene und 2 Kinder. Wählt eure Favoriten – die Einkaufsliste passt sich automatisch an.</p></header><div class="toolbar"><button class="primary" id="all">Alle auswählen</button><button id="none">Alle abwählen</button><button id="print">Drucken / PDF</button></div><section class="grid" id="recipes" aria-label="Rezepte"></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">Euer Einkauf</div><h2>Einkaufsliste</h2><p class="muted" id="summary"></p></div><button id="reset">Häkchen zurücksetzen</button></div><div class="categories" id="shopping" aria-live="polite"></div></section><p class="foot">Die Auswahl und abgehakte Artikel werden auf diesem Gerät in diesem Browser gespeichert. Die Auswahl gilt jeweils für diese Woche.</p></main><script>
+</style></head><body><main><header><div class="eyebrow">Familienküche · 14.–18. Dezember 2026</div><h1>Diese Woche wird lecker.</h1><p class="muted">5 unkomplizierte Abendessen für 2 Erwachsene und 2 Kinder. Wählt eure Favoriten – die Einkaufsliste passt sich automatisch an.</p></header><div class="toolbar"><button class="primary" id="all">Alle auswählen</button><button id="none">Alle abwählen</button><button id="print">Drucken / PDF</button></div><section class="grid" id="recipes" aria-label="Rezepte"></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">Euer Einkauf</div><h2>Einkaufsliste</h2><p class="muted" id="summary"></p></div><button id="reset">Häkchen zurücksetzen</button></div><div class="categories" id="shopping" aria-live="polite"></div></section><p class="foot">Die Auswahl und abgehakte Artikel werden auf diesem Gerät in diesem Browser gespeichert. Die Auswahl gilt jeweils für diese Woche. Gewürze stehen in den Rezepten, nicht auf der Einkaufsliste.</p></main><script>
 'use strict';
 const week='2026-W51';
 const categories=['Obst & Gemüse','Fleisch/Fisch/Tiefkühl','Kühlregal','Vorrat & Sonstiges'];
@@ -53,12 +53,25 @@ const recipes=[
         "Currypulver mild",
         2,
         "TL",
-        3
+        -1
+      ],
+      [
+        "Salz",
+        0.5,
+        "TL",
+        -1
+      ],
+      [
+        "Pfeffer",
+        0.25,
+        "TL",
+        -1
       ]
     ],
     "steps": [
       "Reis nach Packung kochen. Kürbis entkernen und klein würfeln, Zwiebel hacken.",
       "Zwiebel und Kürbis in Öl anbraten, Curry und Kokosmilch sowie 100 ml Wasser zugeben und 15 Minuten köcheln.",
+      "Currysoße mit ½ TL Salz und ¼ TL Pfeffer abschmecken.",
       "Soße fein pürieren, Kichererbsen abspülen und darin 5 Minuten erhitzen. Mit Reis servieren."
     ]
   },
@@ -121,12 +134,30 @@ const recipes=[
         2,
         "EL",
         3
+      ],
+      [
+        "Salz",
+        1,
+        "TL",
+        -1
+      ],
+      [
+        "Pfeffer",
+        0.25,
+        "TL",
+        -1
+      ],
+      [
+        "Paprikapulver mild",
+        0.5,
+        "TL",
+        -1
       ]
     ],
     "steps": [
       "Kartoffeln schälen, würfeln und 18 Minuten kochen; Erbsen die letzten 5 Minuten mitgaren.",
-      "Hähnchen in dünne Stücke schneiden, in Mehl, verquirltem Ei und Bröseln wenden. In Öl beidseitig vollständig durchbraten.",
-      "Kartoffeln und Erbsen abgießen, mit Milch und Butter stampfen und servieren."
+      "Mehl mit ½ TL Salz, ¼ TL Pfeffer und ½ TL Paprika mischen. Hähnchen dünn schneiden, in Mehl, verquirltem Ei und Bröseln wenden und in Öl vollständig durchbraten.",
+      "Kartoffeln und Erbsen abgießen, mit Milch, Butter und restlichem ½ TL Salz stampfen."
     ]
   },
   {
@@ -175,12 +206,25 @@ const recipes=[
         "Italienische Kräuter",
         1,
         "TL",
-        3
+        -1
+      ],
+      [
+        "Salz",
+        0.5,
+        "TL",
+        -1
+      ],
+      [
+        "Pfeffer",
+        0.25,
+        "TL",
+        -1
       ]
     ],
     "steps": [
       "Karotten fein raspeln und Zwiebel hacken, in Öl 5 Minuten dünsten.",
       "Tomaten und Kräuter dazugeben, 10 Minuten köcheln und fein pürieren. Frischkäse einrühren.",
+      "Soße mit ½ TL Salz und ¼ TL Pfeffer abschmecken.",
       "Tortellini nach Packung garen und mit der Soße vermengen."
     ]
   },
@@ -236,12 +280,24 @@ const recipes=[
         "Paprikapulver mild",
         1,
         "TL",
-        3
+        -1
+      ],
+      [
+        "Salz",
+        0.5,
+        "TL",
+        -1
+      ],
+      [
+        "Pfeffer",
+        0.25,
+        "TL",
+        -1
       ]
     ],
     "steps": [
-      "Fisch trocken tupfen, auf Gräten prüfen, würfeln und mit Paprika in Öl vollständig durchgaren.",
-      "Gurke klein schneiden, einen Teil mit Joghurt und Zitronensaft mischen. Mais abtropfen lassen.",
+      "Fisch trocken tupfen, auf Gräten prüfen, würfeln und mit Paprika, ¼ TL Salz und ¼ TL Pfeffer in Öl vollständig durchgaren.",
+      "Gurke klein schneiden, einen Teil mit Joghurt, Zitronensaft und ¼ TL Salz mischen. Mais abtropfen lassen.",
       "Wraps erwärmen und mit Fisch, Mais, übriger Gurke und Dip füllen."
     ]
   },
@@ -298,12 +354,24 @@ const recipes=[
         1,
         "Bund",
         0
+      ],
+      [
+        "Salz",
+        0.75,
+        "TL",
+        -1
+      ],
+      [
+        "Pfeffer",
+        0.25,
+        "TL",
+        -1
       ]
     ],
     "steps": [
-      "Kartoffeln und Zucchini raspeln, gut ausdrücken und mit Eiern und Mehl mischen.",
-      "Kleine flache Rösti in zwei Pfannen oder portionsweise in Öl je Seite 4–5 Minuten goldbraun und durchgegart braten.",
-      "Quark, Joghurt und gehackten Schnittlauch verrühren und dazu reichen."
+      "Kartoffeln und Zucchini raspeln, ausdrücken und mit Eiern, Mehl, ½ TL Salz und ¼ TL Pfeffer mischen.",
+      "Kleine flache Rösti in zwei Pfannen in Öl je Seite 4–5 Minuten goldbraun und durchgegart braten.",
+      "Quark, Joghurt, gehackten Schnittlauch und ¼ TL Salz verrühren."
     ]
   }
 ];
@@ -313,6 +381,6 @@ const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catc
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const unit=(n,u)=>`${Number.isInteger(n)?n:n.toLocaleString('de-DE')} ${u}`;
 function renderRecipes(){document.getElementById('recipes').innerHTML=recipes.map(r=>{const active=state.selected.includes(r.id);return `<article class="card ${active?'':'off'}"><div class="card-head"><div><div class="day">${esc(r.day)}</div><h3>${esc(r.title)}</h3><span class="pill">⏱ ${r.minutes} Min.</span></div><label class="pick"><input type="checkbox" data-recipe="${r.id}" ${active?'checked':''} aria-label="${esc(r.title)} auswählen">Wählen</label></div><p class="ingredients"><strong>Zutaten:</strong> ${r.ingredients.map(i=>esc(i[0])+' '+esc(unit(i[1],i[2]))).join(', ')}</p><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></article>`}).join('');document.querySelectorAll('[data-recipe]').forEach(el=>el.addEventListener('change',()=>{state.selected=recipes.filter(r=>document.querySelector(`[data-recipe="${r.id}"]`).checked).map(r=>r.id);save();renderRecipes();renderShopping();}));}
-function renderShopping(){const merged=new Map();recipes.filter(r=>state.selected.includes(r.id)).forEach(r=>r.ingredients.forEach(([name,qty,u,cat])=>{const key=name+'|'+u;const old=merged.get(key);if(old)old.qty+=qty;else merged.set(key,{name,qty,u,cat,key});}));const items=[...merged.values()];const valid=new Set(items.map(i=>i.key));state.checked=state.checked.filter(k=>valid.has(k));save();document.getElementById('summary').textContent=`${state.selected.length} von 5 Rezepten ausgewählt · ${items.length} Einkaufspositionen`;document.getElementById('shopping').innerHTML=items.length?categories.map((cat,i)=>{const group=items.filter(x=>x.cat===i).sort((a,b)=>a.name.localeCompare(b.name,'de'));return group.length?`<div class="category"><h3>${esc(cat)}</h3>${group.map(x=>`<label class="item ${state.checked.includes(x.key)?'done':''}"><input type="checkbox" data-item="${esc(x.key)}" ${state.checked.includes(x.key)?'checked':''}><span>${esc(x.name)} · ${esc(unit(x.qty,x.u))}</span></label>`).join('')}</div>`:''}).join(''):'<div class="empty">Wähle oben mindestens ein Rezept aus.</div>';document.querySelectorAll('[data-item]').forEach(el=>el.addEventListener('change',()=>{const key=el.dataset.item;state.checked=el.checked?[...new Set([...state.checked,key])]:state.checked.filter(x=>x!==key);save();renderShopping();}));}
+function renderShopping(){const merged=new Map();recipes.filter(r=>state.selected.includes(r.id)).forEach(r=>r.ingredients.forEach(([name,qty,u,cat])=>{if(cat===-1)return;const key=name+'|'+u;const old=merged.get(key);if(old)old.qty+=qty;else merged.set(key,{name,qty,u,cat,key});}));const items=[...merged.values()];const valid=new Set(items.map(i=>i.key));save();document.getElementById('summary').textContent=`${state.selected.length} von 5 Rezepten ausgewählt · ${items.length} Einkaufspositionen`;document.getElementById('shopping').innerHTML=items.length?categories.map((cat,i)=>{const group=items.filter(x=>x.cat===i).sort((a,b)=>a.name.localeCompare(b.name,'de'));return group.length?`<div class="category"><h3>${esc(cat)}</h3>${group.map(x=>`<label class="item ${state.checked.includes(x.key)?'done':''}"><input type="checkbox" data-item="${esc(x.key)}" ${state.checked.includes(x.key)?'checked':''}><span>${esc(x.name)} · ${esc(unit(x.qty,x.u))}</span></label>`).join('')}</div>`:''}).join(''):'<div class="empty">Wähle oben mindestens ein Rezept aus.</div>';document.querySelectorAll('[data-item]').forEach(el=>el.addEventListener('change',()=>{const key=el.dataset.item;state.checked=el.checked?[...new Set([...state.checked,key])]:state.checked.filter(x=>x!==key);save();renderShopping();}));}
 document.getElementById('all').onclick=()=>{state.selected=recipes.map(r=>r.id);save();renderRecipes();renderShopping();};document.getElementById('none').onclick=()=>{state.selected=[];save();renderRecipes();renderShopping();};document.getElementById('reset').onclick=()=>{state.checked=[];save();renderShopping();};document.getElementById('print').onclick=()=>window.print();renderRecipes();renderShopping();
 </script></body></html>
