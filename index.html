@@ -1,162 +1,28 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ef"><title>Unser Familien-Wochenplan</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#24352c;background:#f6f5ef}*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:24px 16px 80px}header{padding:26px 0 12px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#64816c;font-weight:750}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.045em;line-height:1.05;margin:10px 0}h2{font-size:25px;letter-spacing:-.03em}p{line-height:1.55}.muted{color:#64756a}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}button{font:inherit;cursor:pointer;border:1px solid #c9d6cb;border-radius:12px;background:white;color:#28523a;padding:10px 14px;font-weight:650}button.primary{background:#285c42;color:white;border-color:#285c42}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:15px}.card,.panel{background:#fff;border:1px solid #e2e8df;border-radius:19px;padding:21px;box-shadow:0 4px 20px #203d2510}.card.off{opacity:.65}.card-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.day{font-size:12px;color:#64816c;font-weight:750;text-transform:uppercase;letter-spacing:.1em}.card h3{margin:7px 0 8px;font-size:21px;letter-spacing:-.02em}.pill{background:#eef5ed;border-radius:999px;padding:5px 9px;font-size:12px;color:#41684b;white-space:nowrap}label.pick{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;white-space:nowrap}input[type=checkbox]{accent-color:#2f7650;width:19px;height:19px;cursor:pointer}.ingredients{font-size:14px;color:#526359;margin:15px 0 0}.card ol{padding-left:21px;line-height:1.55;font-size:14px}.card li{margin:5px 0}.panel{margin-top:24px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.category h3{font-size:16px;border-bottom:1px solid #e2e8df;padding-bottom:10px}.item{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid #f1f3ee;cursor:pointer}.item span{flex:1}.item.done span{text-decoration:line-through;color:#93a099}.empty{padding:20px;background:#f6f8f3;border-radius:12px;color:#607268}.foot{font-size:12px;color:#758276;margin-top:20px}@media print{.toolbar,.pick,button{display:none!important}.card.off{display:none}.panel,.card{box-shadow:none;break-inside:avoid}body{background:white}}
-</style></head><body><main><header><div class="eyebrow">Familienküche · 21.–25. Dezember 2026</div><h1>Diese Woche wird lecker.</h1><p class="muted">5 unkomplizierte Abendessen für 2 Erwachsene und 2 Kinder. Wählt eure Favoriten – die Einkaufsliste passt sich automatisch an.</p></header><div class="toolbar"><button class="primary" id="all">Alle auswählen</button><button id="none">Alle abwählen</button><button id="print">Drucken / PDF</button></div><section class="grid" id="recipes" aria-label="Rezepte"></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">Euer Einkauf</div><h2>Einkaufsliste</h2><p class="muted" id="summary"></p></div><button id="reset">Häkchen zurücksetzen</button></div><div class="categories" id="shopping" aria-live="polite"></div></section><p class="foot">Die Auswahl und abgehakte Artikel werden auf diesem Gerät in diesem Browser gespeichert. Die Auswahl gilt jeweils für diese Woche. Gewürze stehen in den Rezepten, nicht auf der Einkaufsliste.</p></main><script>
+</style></head><body><main><header><div class="eyebrow">Familienküche · 28. Dezember 2026 – 1. Januar 2027</div><h1>Diese Woche wird lecker.</h1><p class="muted">5 unkomplizierte Abendessen für 2 Erwachsene und 2 Kinder. Wählt eure Favoriten – die Einkaufsliste passt sich automatisch an.</p></header><div class="toolbar"><button class="primary" id="all">Alle auswählen</button><button id="none">Alle abwählen</button><button id="print">Drucken / PDF</button></div><section class="grid" id="recipes" aria-label="Rezepte"></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">Euer Einkauf</div><h2>Einkaufsliste</h2><p class="muted" id="summary"></p></div><button id="reset">Häkchen zurücksetzen</button></div><div class="categories" id="shopping" aria-live="polite"></div></section><p class="foot">Die Auswahl und abgehakte Artikel werden auf diesem Gerät in diesem Browser gespeichert. Die Auswahl gilt jeweils für diese Woche. Gewürze stehen in den Rezepten, nicht auf der Einkaufsliste.</p></main><script>
 'use strict';
-const week='2026-W52';
+const week='2026-W53';
 const categories=['Obst & Gemüse','Fleisch/Fisch/Tiefkühl','Kühlregal','Vorrat & Sonstiges'];
 // Quantities are numeric, units consistent per ingredient; all recipes serve four.
 const recipes=[
   {
-    "id": "baked",
+    "id": "schupf",
     "day": "Montag",
-    "title": "Überbackene Süßkartoffeln mit Bohnen und Käse",
-    "minutes": 35,
-    "ingredients": [
-      [
-        "Süßkartoffeln",
-        800,
-        "g",
-        0
-      ],
-      [
-        "Kidneybohnen (Abtropfgewicht)",
-        240,
-        "g",
-        3
-      ],
-      [
-        "Mais (Abtropfgewicht)",
-        150,
-        "g",
-        3
-      ],
-      [
-        "Gouda gerieben",
-        150,
-        "g",
-        2
-      ],
-      [
-        "Naturjoghurt",
-        200,
-        "g",
-        2
-      ],
-      [
-        "Rapsöl",
-        1,
-        "EL",
-        3
-      ],
-      [
-        "Paprikapulver mild",
-        1,
-        "TL",
-        -1
-      ],
-      [
-        "Salz",
-        0.5,
-        "TL",
-        -1
-      ],
-      [
-        "Pfeffer",
-        0.25,
-        "TL",
-        -1
-      ]
-    ],
-    "steps": [
-      "Süßkartoffeln in 1 cm dicke Scheiben schneiden, mit Öl, Paprika, ¼ TL Salz und Pfeffer mischen. Bei 220 °C Umluft etwa 20 Minuten backen (Ofen vorheizen).",
-      "Bohnen und Mais abtropfen lassen, auf den Scheiben verteilen, Käse darüberstreuen und 5 Minuten überbacken.",
-      "Joghurt mit ¼ TL Salz verrühren und dazu reichen."
-    ]
-  },
-  {
-    "id": "noodles",
-    "day": "Dienstag",
-    "title": "Hähnchen-Mie-Nudeln mit mildem Gemüse",
+    "title": "Schupfnudeln mit cremiger Möhren-Käse-Soße",
     "minutes": 25,
     "ingredients": [
       [
-        "Mie-Nudeln",
-        300,
+        "Schupfnudeln",
+        800,
         "g",
-        3
-      ],
-      [
-        "Hähnchenbrust",
-        450,
-        "g",
-        1
+        2
       ],
       [
         "Karotten",
-        200,
+        350,
         "g",
-        0
-      ],
-      [
-        "Erbsen TK",
-        200,
-        "g",
-        1
-      ],
-      [
-        "Rapsöl",
-        2,
-        "EL",
-        3
-      ],
-      [
-        "Sojasoße",
-        2,
-        "EL",
-        3
-      ],
-      [
-        "Ingwer gemahlen",
-        0.25,
-        "TL",
-        -1
-      ],
-      [
-        "Pfeffer",
-        0.25,
-        "TL",
-        -1
-      ]
-    ],
-    "steps": [
-      "Nudeln nach Packung garen. Karotten fein raspeln.",
-      "Hähnchen klein schneiden und in Öl vollständig durchbraten. Karotten und Erbsen zugeben und 5–7 Minuten garen.",
-      "Nudeln, Sojasoße, Ingwer und Pfeffer untermischen und kurz erhitzen."
-    ]
-  },
-  {
-    "id": "soup",
-    "day": "Mittwoch",
-    "title": "Cremige Brokkoli-Kartoffel-Suppe mit Käsetoast",
-    "minutes": 30,
-    "ingredients": [
-      [
-        "Brokkoli TK",
-        500,
-        "g",
-        1
-      ],
-      [
-        "Kartoffeln",
-        500,
-        "g",
-        0
-      ],
-      [
-        "Zwiebeln",
-        1,
-        "Stk",
         0
       ],
       [
@@ -164,12 +30,6 @@ const recipes=[
         200,
         "ml",
         2
-      ],
-      [
-        "Vollkorntoast",
-        8,
-        "Scheiben",
-        3
       ],
       [
         "Gouda gerieben",
@@ -184,45 +44,39 @@ const recipes=[
         3
       ],
       [
-        "Gemüsebrühepulver",
-        2,
+        "Salz",
+        0.5,
         "TL",
         -1
       ],
       [
-        "Muskat gemahlen",
-        0.25,
-        "TL",
-        -1
-      ],
-      [
-        "Pfeffer",
+        "Muskat",
         0.25,
         "TL",
         -1
       ]
     ],
     "steps": [
-      "Zwiebel und Kartoffeln klein würfeln. Zwiebel in Öl dünsten, Kartoffeln, Brokkoli, 650 ml Wasser und Brühepulver zugeben und 15–18 Minuten weich kochen.",
-      "Milch zugeben, pürieren und mit Muskat und Pfeffer würzen.",
-      "Toast mit Käse belegen und im vorgeheizten Ofen bei 200 °C 5–7 Minuten überbacken."
+      "Möhren klein schneiden und 12 Minuten weich kochen.",
+      "Mit Milch pürieren, Käse einrühren und mit Salz und Muskat würzen.",
+      "Schupfnudeln in Öl 8 Minuten braten und mit Soße servieren."
     ]
   },
   {
-    "id": "salmonx",
-    "day": "Donnerstag",
-    "title": "Festlicher Lachs mit Bandnudeln und Zitronensoße",
+    "id": "bulgur",
+    "day": "Dienstag",
+    "title": "Puten-Bulgur-Pfanne mit Zucchini",
     "minutes": 30,
     "ingredients": [
       [
-        "Lachsfilet",
-        500,
+        "Putenbrust",
+        450,
         "g",
         1
       ],
       [
-        "Bandnudeln",
-        350,
+        "Bulgur",
+        250,
         "g",
         3
       ],
@@ -233,26 +87,81 @@ const recipes=[
         0
       ],
       [
-        "Kochsahne",
+        "Rote Paprika",
+        2,
+        "Stk",
+        0
+      ],
+      [
+        "Naturjoghurt",
         200,
-        "ml",
+        "g",
         2
       ],
       [
-        "Zitrone",
+        "Rapsöl",
+        2,
+        "EL",
+        3
+      ],
+      [
+        "Salz",
+        0.5,
+        "TL",
+        -1
+      ],
+      [
+        "Paprikapulver mild",
+        1,
+        "TL",
+        -1
+      ]
+    ],
+    "steps": [
+      "Bulgur nach Packung garen.",
+      "Pute würfeln, in Öl vollständig durchbraten, Gemüse klein schneiden und 8 Minuten mitbraten.",
+      "Mit Salz und Paprikapulver würzen, Bulgur unterheben und Joghurt dazu reichen."
+    ]
+  },
+  {
+    "id": "egg",
+    "day": "Mittwoch",
+    "title": "Kartoffel-Eier-Tortilla mit Gurkensalat",
+    "minutes": 30,
+    "ingredients": [
+      [
+        "Kartoffeln vorgegart",
+        700,
+        "g",
+        2
+      ],
+      [
+        "Eier",
+        6,
+        "Stk",
+        2
+      ],
+      [
+        "Gurke",
         1,
         "Stk",
         0
       ],
       [
-        "Dill frisch",
+        "Naturjoghurt",
+        150,
+        "g",
+        2
+      ],
+      [
+        "Schnittlauch frisch",
         1,
         "Bund",
         0
       ],
       [
         "Rapsöl",
-        1,
+        2,
         "EL",
         3
       ],
@@ -270,45 +179,100 @@ const recipes=[
       ]
     ],
     "steps": [
-      "Nudeln nach Packung garen. Lachs auf Gräten prüfen, mit ¼ TL Salz und Pfeffer würzen und in Öl vollständig durchgaren.",
-      "Zucchini klein würfeln, mit etwas Nudelwasser 8 Minuten weich dünsten, Sahne zugeben und pürieren.",
-      "Soße mit Zitronensaft, gehacktem Dill und ¼ TL Salz abschmecken. Mit Nudeln und Lachs servieren."
+      "Kartoffeln in Scheiben schneiden und in Öl anbraten.",
+      "Eier mit ¼ TL Salz und Pfeffer verquirlen, darübergeben und zugedeckt bei kleiner Hitze vollständig stocken lassen.",
+      "Gurke schneiden, mit Joghurt, Schnittlauch und restlichem Salz mischen."
     ]
   },
   {
-    "id": "flat",
-    "day": "Freitag",
-    "title": "Pita-Taschen mit Falafel und Gurken-Dip",
-    "minutes": 20,
+    "id": "raclette",
+    "day": "Donnerstag",
+    "title": "Silvester-Mini-Raclette aus dem Ofen",
+    "minutes": 30,
     "ingredients": [
       [
-        "Pita-Brote",
-        6,
-        "Stk",
-        3
-      ],
-      [
-        "Falafel (Kühlregal)",
-        400,
+        "Kartoffeln vorgegart",
+        700,
         "g",
         2
       ],
       [
-        "Gurke",
+        "Raclettekäse",
+        250,
+        "g",
+        2
+      ],
+      [
+        "Mais (Abtropfgewicht)",
+        140,
+        "g",
+        3
+      ],
+      [
+        "Rote Paprika",
         1,
         "Stk",
         0
       ],
       [
-        "Karotten",
-        150,
+        "Champignons",
+        200,
         "g",
         0
       ],
       [
-        "Naturjoghurt",
-        250,
+        "Kochschinken",
+        150,
         "g",
+        2
+      ],
+      [
+        "Rapsöl",
+        1,
+        "EL",
+        3
+      ],
+      [
+        "Pfeffer",
+        0.25,
+        "TL",
+        -1
+      ]
+    ],
+    "steps": [
+      "Ofen auf 220 °C vorheizen. Kartoffeln, Paprika und Pilze klein schneiden und mit Öl mischen.",
+      "Auf einem Blech 10 Minuten backen, Mais und Schinken verteilen, mit Pfeffer würzen.",
+      "Käse auflegen und weitere 8 Minuten überbacken."
+    ]
+  },
+  {
+    "id": "cod",
+    "day": "Freitag",
+    "title": "Kabeljau mit cremigem weißen Bohnenpüree",
+    "minutes": 25,
+    "ingredients": [
+      [
+        "Kabeljaufilet",
+        500,
+        "g",
+        1
+      ],
+      [
+        "Weiße Bohnen (Abtropfgewicht)",
+        480,
+        "g",
+        3
+      ],
+      [
+        "Karotten",
+        300,
+        "g",
+        0
+      ],
+      [
+        "Milch",
+        100,
+        "ml",
         2
       ],
       [
@@ -318,28 +282,34 @@ const recipes=[
         0
       ],
       [
-        "Petersilie frisch",
-        1,
-        "Bund",
-        0
+        "Rapsöl",
+        2,
+        "EL",
+        3
+      ],
+      [
+        "Vollkornbrötchen",
+        4,
+        "Stk",
+        3
       ],
       [
         "Salz",
-        0.25,
+        0.5,
         "TL",
         -1
       ],
       [
-        "Kreuzkümmel gemahlen",
+        "Pfeffer",
         0.25,
         "TL",
         -1
       ]
     ],
     "steps": [
-      "Falafel und Pita nach Packung erhitzen.",
-      "Gurke klein schneiden, Karotten raspeln. Joghurt mit Zitronensaft, gehackter Petersilie, Salz und Kreuzkümmel verrühren.",
-      "Pita mit Falafel, Gemüse und Dip füllen."
+      "Möhren in Scheiben 10 Minuten dünsten. Bohnen abspülen, mit Milch erwärmen und pürieren, mit ¼ TL Salz würzen.",
+      "Fisch auf Gräten prüfen, mit restlichem Salz und Pfeffer würzen und in Öl vollständig durchgaren.",
+      "Mit Zitronensaft beträufeln und mit Püree, Möhren und Brötchen servieren."
     ]
   }
 ];
